@@ -478,7 +478,6 @@ class SoundFrontEnd
 		{
 			volumeHandler(muted ? 0 : volume);
 		}
-
 		onVolumeChange.dispatch(muted ? 0 : volume);
 
 		showSoundTray(true);
@@ -511,6 +510,11 @@ class SoundFrontEnd
 		#end
 	}
 	
+	public inline function logToLinear(value:Float):Float
+	{
+		return value;
+	}
+
 	/**
 	 * Takes the volume scale used by Flixel fields and gives the final transformed volume that is
 	 * actually used to play the sound. To reverse this operation, use `reverseSoundCurve`. This

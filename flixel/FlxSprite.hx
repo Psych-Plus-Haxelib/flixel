@@ -268,7 +268,7 @@ class FlxSprite extends FlxObject
 	/**
 	 * The color effects of this sprite, changes to `color` or `alpha` will be reflected here
 	 */
-	public var colorTransform(default, null) = new ColorTransform();
+	public var colorTransform(default, set) = new ColorTransform();
 
 	/**
 	 * Whether or not to use a `ColorTransform` set via `setColorTransform()`.
@@ -1193,6 +1193,16 @@ class FlxSprite extends FlxObject
 		useColorTransform = hasColorTransformRaw();
 		
 		dirty = true;
+	}
+
+	function set_colorTransform(value:ColorTransform):ColorTransform
+	{
+		if (value == null)
+			value = new ColorTransform();
+		colorTransform = value;
+		setColorTransform(value.redMultiplier, value.greenMultiplier, value.blueMultiplier, value.alphaMultiplier,
+			value.redOffset, value.greenOffset, value.blueOffset, value.alphaOffset);
+		return value;
 	}
 	
 	@:haxe.warning("-WDeprecated")

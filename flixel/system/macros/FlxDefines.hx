@@ -14,6 +14,7 @@ import flixel.addons.system.macros.FlxAddonDefines;
 
 private enum UserDefine
 {
+	FLX_GYROSCOPE;
 	FLX_NO_MOUSE_ADVANCED;
 	FLX_NO_GAMEPAD;
 	FLX_NO_NATIVE_CURSOR;
